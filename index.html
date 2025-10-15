@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Loveyy 💞</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffe6f2;
+      color: #444;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 100vh;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 1.8em;
+      color: #ff80aa;
+      margin-bottom: 5px;
+    }
+
+    p {
+      font-size: 1.1em;
+      color: #666;
+      max-width: 90%;
+    }
+
+    /* Passcode layout */
+    .passcode-box {
+      background-color: #fff0f5;
+      border: 2px solid #ffb6c1;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    img {
+      width: 140px;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    .right-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .display {
+      border: 2px solid #ffb6c1;
+      border-radius: 10px;
+      padding: 8px;
+      width: 150px;
+      margin-top: 10px;
+      letter-spacing: 8px;
+      font-size: 1.3em;
+      background-color: #fff;
+      text-align: center;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 50px);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .key {
+      background-color: #ffb6c1;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.3em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .key:hover {
+      background-color: #ff80aa;
+    }
+
+    .hint {
+      font-size: 0.9em;
+      color: #999;
+      margin-top: 5px;
+    }
+
+    .play-btn {
+      margin-top: 15px;
+      background-color: #ff99bb;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .play-btn:hover {
+      background-color: #ff6699;
+    }
+
+    .countdown {
+      font-size: 2em;
+      color: #ff80aa;
+    }
+
+    .fade {
+      animation: fadeIn 1.5s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .next-btn {
+      margin-top: 20px;
+      background-color: #ff80aa;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .next-btn:hover {
+      background-color: #ff4d88;
+    }
+
+    footer.small {
+      position: fixed;
+      bottom: px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-size: 0.9em;
+      color: #ff80aa;
+      font-weight: bold;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    @media (max-width: 600px) {
+      .passcode-box {
+        flex-direction: column;
+      }
+
+      img {
+        width: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" src="acoustic.mp3"></audio>
+
+<!-- Passcode Screen -->
+<div id="passcodeScreen" class="container active">
+  <h1>For My Loveyy 💞</h1>
+  <p>Even miles apart, you're still my favorite place.</p>
+  <p class="hint"><strong>Hint:</strong> Our first kiss 😚</p>
+
+  <div class="passcode-box">
+    <img src="love.jpg" alt="Our Photo">
+    <div class="right-content">
+      <div id="display" class="display"></div>
+      <div class="keypad">
+        <button class="key" onclick="pressKey('1')">1</button>
+        <button class="key" onclick="pressKey('2')">2</button>
+        <button class="key" onclick="pressKey('3')">3</button>
+        <button class="key" onclick="pressKey('4')">4</button>
+        <button class="key" onclick="pressKey('5')">5</button>
+        <button class="key" onclick="pressKey('6')">6</button>
+        <button class="key" onclick="pressKey('7')">7</button>
+        <button class="key" onclick="pressKey('8')">8</button>
+        <button class="key" onclick="pressKey('9')">9</button>
+        <button class="key" onclick="clearDisplay()">⌫</button>
+        <button class="key" onclick="pressKey('0')">0</button>
+        <button class="key" onclick="checkPasscode()">✔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cute note -->
+  <p class="note">🎶 Click the <strong>Play Song</strong>, lab 💗</p>
+
+  <button class="play-btn" onclick="playMusic()">🎵 Play Song</button>
+
+</div>
+
+  <!-- Countdown Screen -->
+  <div id="countdownScreen" class="container">
+    <h1>Just wait a moment, my love...</h1>
+    <p class="countdown" id="countdown">3</p>
+
+    <footer class="small">Made with love by Lannie 💋</footer>
+  </div>
+
+
+ <!-- Memories Screen -->
+<div id="memoriesScreen" class="container fade">
+  <div class="right-content">
+    <h1>Our 2 Months and Half Journey 💞</h1>
+    <p>
+      We may be miles apart now, but those 2 months and a half 
+      we spent together will forever be my favorite chapter.💗
+      Every laugh, hug, and quiet moment all of it still lives in my heart. 💞  
+      <br><br>
+      Here’s a little throwback of us 🫶
+    </p>
+
+    <!-- Video Slideshow -->
+    <div class="memories-container">
+      <video class="memories-video" autoplay muted loop playsinline>
+        <source src="ourjourneylab.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      <button class="next-btn" onclick="showLetter()">Next my lovee 💞</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .right-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .memories-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .memories-video {
+    width: 50%;
+    max-width: 350px; /* reduced for desktop */
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+
+  .next-btn {
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ff69b4;
+    color: white;
+    cursor: pointer;
+  }
+
+  .next-btn:hover {
+    background-color: #ff85c1;
+  }
+
+  /* MOBILE VIEW */
+  @media screen and (max-width: 480px) {
+    .memories-video {
+      width: 100%;
+      max-width: 300px; /* smaller video */
+      margin-bottom: 15px;
+    }
+
+    .next-btn {
+      padding: 8px 16px;
+      font-size: 16px; /* smaller button */
+    }
+
+    .right-content h1 {
+      font-size: 20px;
+    }
+
+    .right-content p {
+      font-size: 14px;
+    }
+  }
+</style>
+
+
+ <!-- Love Letter Screen -->
+<div id="letterScreen" class="container fade">
+  <!-- Envelope -->
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="heart" onclick="openEnvelope()">💖</div>
+  </div>
+
+ <!-- Hidden Letter -->
+<div class="letter" id="letter">
+  <h1>For My ShawniLab 💞</h1>
+  <p>
+    My love, I just want to say sorry for being a little moody and stubborn sometimes hehe saon taman maldita man ko.  
+    I cherish our 2 months and a half together every laugh, every moment, and every small things we shared.  
+    I may not be the sweetest person, but I’ll always care for you in my own simple way.  
+    Thank you for staying with me and for making me feel loved.  
+    I love you always, my loveyy 💞
+  </p>
+</div>
+
+
+<!-- 🌸 Footer -->
+<footer class="small">Made with love by Lannie 💋</footer>
+
+<style>
+  /* 🌸 ENVELOPE DESIGN */
+  .envelope {
+    position: relative;
+    width: 260px;
+    height: 160px;
+    background: linear-gradient(180deg, #fff 60%, #ffe6f2 100%);
+    border: 2px solid #ffb6c1;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(255, 150, 180, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 1s ease-in-out;
+  }
+
+  /* Top Flap */
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(to bottom right, #fff 30%, #ffd6e8 100%);
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    border-bottom: 2px solid #ffb6c1;
+    transform-origin: top;
+    transition: transform 1s ease-in-out;
+    z-index: 2;
+  }
+
+  /* Heart Seal */
+  .heart {
+    position: relative;
+    z-index: 3;
+    font-size: 2.3em;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+    text-shadow: 0 0 8px #ff66a3;
+  }
+
+  .heart:hover {
+    transform: scale(1.2);
+  }
+
+  /* LETTER DESIGN */
+  .letter {
+    display: none;
+    background-color: #fff0f5;
+    border: 2px solid #ffb6c1;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 25px;
+    text-align: center;
+    max-width: 420px;
+    animation: slideUp 1.2s ease forwards;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* When envelope opens */
+  .open .flap {
+    transform: rotateX(180deg);
+  }
+
+  footer.small {
+    position: fixed;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 0.9em;
+    color: #ff80aa;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+  }
+</style>
+
+<script>
+  function openEnvelope() {
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+
+    envelope.classList.add('open');
+    setTimeout(() => {
+      letter.style.display = 'block';
+    }, 1000);
+  }
+</script>
+
+
+  <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const passcodeScreen = document.getElementById('passcodeScreen');
+    const countdownScreen = document.getElementById('countdownScreen');
+    const memoriesScreen = document.getElementById('memoriesScreen');
+    const letterScreen = document.getElementById('letterScreen');
+    const countdown = document.getElementById('countdown');
+    const display = document.getElementById('display');
+    let input = "";
+
+    function playMusic() {
+      bgMusic.play();
+    }
+
+    function pressKey(num) {
+      if (input.length < 4) {
+        input += num;
+        display.textContent = "*".repeat(input.length);
+      }
+    }
+
+    function clearDisplay() {
+      input = "";
+      display.textContent = "";
+    }
+
+    function checkPasscode() {
+      if (input === "0501") {
+        passcodeScreen.classList.remove('active');
+        countdownScreen.classList.add('active');
+        startCountdown();
+      } else {
+        const messages = [
+          "Hehe not this one love 😅 think about our first kiss 😚 you’ll remember 💞",
+        ];
+        alert(messages[Math.floor(Math.random() * messages.length)]);
+        clearDisplay();
+      }
+    }
+
+    function startCountdown() {
+      let time = 3;
+      const interval = setInterval(() => {
+        countdown.textContent = time;
+        time--;
+        if (time < 0) {
+          clearInterval(interval);
+          countdownScreen.classList.remove('active');
+          showMemories();
+        }
+      }, 1000);
+    }
+
+    function showMemories() {
+      memoriesScreen.classList.add('active');
+    }
+
+    function showLetter() {
+      memoriesScreen.classList.remove('active');
+      letterScreen.classList.add('active');
+    }
+  </script>
+</body>
+</html>
